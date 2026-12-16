@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1 · My friends | Mrs Trang’s English</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e7f6fc;color:#562b6c;min-height:100dvh;display:grid;place-items:center;font:700 1rem system-ui,sans-serif}
+main{width:min(100%,1672px,calc(100dvh * 1.777));position:relative}
+.scene{width:100%;height:auto;display:block}
+.hotspot{position:absolute;display:block;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
+border:0;border-radius:14%;background:transparent;cursor:pointer;touch-action:manipulation}
+.hotspot:is(:hover,:focus-visible){box-shadow:0 0 0 3px white,0 0 20px #fff7ae,inset 0 0 22px #ffffff80;outline:2px solid #9a236e;outline-offset:3px}
+.hotspot:active{background:#ffffff30}
+.round{border-radius:50%}
+.round[aria-pressed="false"]::after{content:"";position:absolute;top:48%;left:8%;width:84%;height:3px;background:white;box-shadow:0 1px 2px #901656;transform:rotate(-35deg)}
+.notice{position:absolute;left:50%;bottom:3%;max-width:94%;width:max-content;transform:translateX(-50%);margin:0;border-radius:2rem;background:#fff5fc;
+padding:.55rem 1rem;box-shadow:0 3px 0 #e798c8;text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (orientation:portrait) and (max-width:600px){
+  main{align-self:start;margin-top:clamp(10px,10dvh,80px)}
+  .round{min-width:24px;min-height:24px;left:min(var(--x), calc(100% - 26px))}
+  .notice{bottom:auto;top:104%}
+}
+</style>
+</head>
+<body>
+
+<main aria-label="Unit 1 · My friends">
+  <h1 class="sr-only">Unit 1 · My friends</h1>
+  <img class="scene" src="assets/unit-cover.webp" alt="" width="1672" height="941">
+  <button type="button" class="hotspot round" aria-label="Feedback sounds" style="--x:86.1%;--y:1.6%;--w:6.1%;--h:10.4%" id="sound"></button><a class="hotspot round" aria-label="Grade 4 home" style="--x:92.8%;--y:1.6%;--w:6.1%;--h:10.4%"  href="../../index.html"></a><a class="hotspot " aria-label="Lesson 1" style="--x:3.6%;--y:52%;--w:23.2%;--h:37%"  href="lesson1/index.html"></a><a class="hotspot " aria-label="Lesson 2" style="--x:27.3%;--y:52%;--w:22.7%;--h:37%"  href="lesson2/index.html"></a><a class="hotspot " aria-label="Lesson 3" style="--x:50.3%;--y:52%;--w:22.6%;--h:37%"  href="lesson3/index.html"></a><a class="hotspot " aria-label="Game" style="--x:73.2%;--y:52%;--w:23.2%;--h:37%"  href="game/index.html"></a>
+  <p class="notice" id="notice" role="status" hidden></p>
+</main>
+<script>
+
+function soundOn() {
+  try { return localStorage.getItem('mrs-trang-feedback-sound') !== 'off'; }
+  catch { return true; }
+}
+function setSound(enabled) {
+  try { localStorage.setItem('mrs-trang-feedback-sound', enabled ? 'on' : 'off'); }
+  catch { /* Storage may be disabled in a local file preview. */ }
+}
+
+const sound = document.querySelector('#sound');
+const notice = document.querySelector('#notice');
+function show(message) {
+  notice.hidden = false;
+  notice.textContent = message;
+}
+sound.setAttribute('aria-pressed', soundOn());
+sound.addEventListener('click', () => {
+  const enabled = sound.getAttribute('aria-pressed') !== 'true';
+  setSound(enabled);
+  sound.setAttribute('aria-pressed', enabled);
+  show(enabled ? 'Feedback sounds on.' : 'Feedback sounds off.');
+});
+for (const button of document.querySelectorAll('[data-pending]')) {
+  button.addEventListener('click', () => show(button.dataset.pending + ' is coming soon.'));
+}
+
+</script>
+</body>
+</html>
