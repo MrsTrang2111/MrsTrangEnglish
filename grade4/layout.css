@@ -1,0 +1,85 @@
+/* Make room for classroom displays while keeping the touch layouts on smaller screens. */
+@media (min-width: 1000px) {
+  :root {
+    --lesson-width: min(94vw, 1720px);
+    --lesson-picture: clamp(240px, 18vw, 338px);
+  }
+
+  .page, body > header, body > main:not(:has(> .scene)) {
+    width: var(--lesson-width);
+    max-width: none;
+  }
+  body > main:not(:has(> .scene)) { padding-inline: 0; }
+  body > header:has(> img) { width: min(100%, 1160px); }
+  .topbar { width: calc(100% - 44px); }
+  .unit-hero {
+    grid-template-rows: minmax(0, 1fr);
+    height: clamp(236px, 30dvh, 320px);
+    min-height: 0;
+  }
+  .unit-hero.hero-compact { height: clamp(190px, 23dvh, 246px); min-height: 0; }
+  .hero-copy { padding: clamp(16px, 2.5vw, 38px); }
+  .unit-hero .hero-art { min-height: 0; object-position: center 62%; }
+  .menu-cards.parts { max-width: none; }
+  .menu-art { height: clamp(166px, 14vw, 250px); }
+  .menu-cards.parts .menu-art { height: clamp(180px, 16vw, 280px); }
+  .menu-card-copy { padding-inline: 20px; }
+  .menu-card-copy strong { font-size: clamp(1.5rem, 2vw, 2rem); }
+
+  .part5 .reading-card {
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    gap: clamp(8px, 1.1vw, 20px);
+    align-items: center;
+    padding: 14px;
+  }
+  .part5 .reading-card > :is(img, .clay-illustration, .routine-visual, .week-picture, .party-picture,
+    .party-pair, .skill-picture, .skill-pair, .school-picture, .facility-cards, .subject-clues,
+    .clock-visual, .calendar-visual) {
+    width: min(100%, var(--lesson-picture));
+    max-width: none;
+    margin: 0 auto;
+  }
+  .reading-card > img, .reading-card .clay-illustration .clay-child { height: auto; }
+  .part5 .reading-card .sentence { padding: 4px 0; }
+  .sentence { font-size: clamp(1.12rem, 1.5vw, 1.43rem); }
+  .calendar-visual { padding-inline: 2px; }
+  .calendar-visual .calendar { width: min(100%, 220px); }
+  .clock-visual .digital-clock { width: min(100%, 230px); }
+  .clock-choice .digital-clock, .clock-bank-item .digital-clock { width: min(100%, 225px); max-width: none; }
+  .picture-choice .party-pair, .picture-choice .facility-cards { width: min(100%, 440px); }
+  .picture-choice .party-picture, .picture-choice .school-picture { width: min(100%, 300px); }
+  .subject-listening .subject-book { width: min(100%, 260px); }
+  .book-list .subject-book { flex-basis: 205px; }
+  .reading-card .book-list .subject-book b { font-size: clamp(.8rem, 1vw, 1rem); }
+  .mini-schedule b, .mini-schedule i { font-size: clamp(.86rem, 1.07vw, 1.14rem); }
+
+  .quest-option .digital-clock { width: min(100%, 238px); }
+  .quest-option .routine-visual .digital-clock { width: auto; }
+  .quest-option .skill-picture, .quest-option .party-picture { width: min(100%, 286px); }
+  #quest-scene > .skill-picture { width: min(100%, 268px); }
+  #quest-scene .skill-pair { width: min(100%, 460px); }
+  .back-face img { max-height: clamp(112px, 10vw, 176px); }
+
+  .matching-board, #match-feedback { max-width: none; }
+  .match-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(125px, 1fr));
+  }
+  .match-tile { font-size: clamp(1.05rem, 1.75vw, 1.6rem); }
+  .match-tile img { width: min(100%, clamp(110px, 12vw, 195px)); }
+
+  .crossword-layout {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: clamp(16px, 2.3vw, 38px);
+  }
+  .crossword-grid { max-width: clamp(510px, 70dvh, 735px); }
+  .cw-cell { font-size: clamp(1rem, 1.78vw, 1.83rem); }
+  .cw-cell > .cw-index { font-size: clamp(.67rem, .85vw, .9rem); }
+  .clue-card .subject-book { width: 100%; }
+  .clue-card .subject-book b { font-size: clamp(.65rem, .9vw, 1rem); }
+  .clue-number { min-width: 24px; padding: 2px 4px; }
+  #clue-label { font-size: 1.19rem; }
+  .letter-bank button { min-height: clamp(49px, 4vw, 65px); }
+  .crossword-check button { min-height: 52px; }
+}
