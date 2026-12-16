@@ -61,14 +61,6 @@
   #quest-scene .skill-pair { width: min(100%, 460px); }
   .back-face img { max-height: clamp(112px, 10vw, 176px); }
 
-  .matching-board, #match-feedback { max-width: none; }
-  .match-tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(125px, 1fr));
-  }
-  .match-tile { font-size: clamp(1.05rem, 1.75vw, 1.6rem); }
-  .match-tile img { width: min(100%, clamp(110px, 12vw, 195px)); }
-
   .crossword-layout {
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
     gap: clamp(16px, 2.3vw, 38px);
