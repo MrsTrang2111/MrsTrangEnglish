@@ -1,9 +1,446 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mrs Trang's English | Grade 4</title><style>*{box-sizing:border-box}body{margin:0;font:17px system-ui,sans-serif;color:#173457;background:#eff8ff}header{background:#176eaa;color:white;padding:36px 20px;text-align:center;border-radius:0 0 40px 40px}h1{margin:8px;font-size:clamp(28px,5vw,48px)}main{max-width:1050px;margin:auto;padding:24px}button,a{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:12px 18px;background:#dceafa;color:#173457;font-weight:700}button.active{background:#176eaa;color:white}.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.unit{background:white;border:2px solid #dceafa;border-radius:22px;padding:20px;text-align:left;box-shadow:0 5px 0 #dceafa}.unit strong{display:block;font-size:23px;margin:8px 0}.unit small{color:#526981}.num{display:inline-block;background:#ffe39a;padding:8px 14px;border-radius:12px}section{background:white;border-radius:22px;padding:20px;margin-top:20px}.lesson{border-top:1px solid #dceafa;padding:12px 0}.part{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0}.part span{flex:1;min-width:150px}.part a{background:#087c62;color:white;text-decoration:none;padding:10px 16px;border-radius:12px;font-weight:bold}.pending{color:#63788b;font-size:14px}footer{text-align:center;padding:24px;color:#526981}#status{min-height:24px}button:focus-visible,a:focus-visible{outline:3px solid orange;outline-offset:3px}
-.unit[data-unit="1"]{background:#fff4fa;border-color:#edb4d6;box-shadow:0 5px #eac1da;color:#782450}
-.unit[data-unit="1"] .num{background:#f7d2e8}
-.unit[data-unit="2"]{background:#ecfffb;border-color:#85d5ca;box-shadow:0 5px #a4dfd8;color:#124c47}
-.unit[data-unit="2"] .num{background:#b1eee5}
-.unit[data-unit="3"]{background:#f7f1ff;border-color:#cbb5ec;box-shadow:0 5px #d8c8ef;color:#4f326f}
-.unit[data-unit="3"] .num{background:#dfcdf7}
-</style>
-<header><div>🌈 LEARN • PLAY • GROW</div><h1>Mrs Trang’s English</h1><div>GRADE 4 · GLOBAL SUCCESS</div></header><main><div class="tabs"><button id="t1" class="active">Học kỳ 1</button><button id="t2">Học kỳ 2</button></div><div id="units" class="units"></div><section id="detail" hidden></section><p id="status" role="status"></p></main><footer>English Learning Library · Grade 4</footer><script>const names=['My friends','Time and daily routines','My week','My birthday party','Things we can do','Our school facilities','Our timetables','My favourite subjects','Our sports day','Our summer holidays','My home','Jobs','Appearance','Daily activities',"My family’s weekends",'Weather','In the city','At the shopping centre','The animal world','At summer camp'];const icons=['👋','⏰','📅','🎂','🎨','🏫','📚','✏️','🏆','🏖️'];const ready={};const unitLinks={"1": "grade4/unit1/index.html", "2": "grade4/unit2/index.html", "3": "grade4/unit3/index.html"};let term=1;const units=document.querySelector('#units'),detail=document.querySelector('#detail');function render(){detail.hidden=true;units.replaceChildren();for(let u=(term-1)*10+1;u<=term*10;u++){let b=document.createElement('button');b.className='unit';b.innerHTML=`<span class="num">${icons[(u-1)%10]} Unit ${u}</span><strong>${names[u-1]||'Unit '+u}</strong><small>${unitLinks[u]?'6 bài tập · 1 game':'Chưa có bài tập'}</small>`;b.dataset.unit=u;b.onclick=()=>{if(unitLinks[u]){location.href=unitLinks[u];return}openUnit(u)};units.append(b)}}function openUnit(u){detail.hidden=false;detail.innerHTML=`<h2>Unit ${u}${names[u-1]?' – '+names[u-1]:''}</h2>`;for(let l=1;l<=3;l++){let block=document.createElement('div');block.className='lesson';block.innerHTML=`<h3>Lesson ${l}</h3>`;for(const p of [4,5]){let item=ready[`${u}-${l}-${p}`],r=document.createElement('div');r.className='part';r.innerHTML=`<span>Part ${p}${item?' – '+item.title:''}</span>`;if(item){let a=document.createElement('a');a.href=item.path;a.textContent='Mở bài';let b=document.createElement('button');b.textContent='Sao chép link';b.onclick=async()=>{let url=new URL(item.path,location.href).href;try{await navigator.clipboard.writeText(url);document.querySelector('#status').textContent='Đã sao chép: '+url}catch{prompt('Sao chép đường dẫn:',url)}};r.append(a,b)}else{let s=document.createElement('small');s.className='pending';s.textContent='Chưa có bài';r.append(s)}block.append(r)}detail.append(block)}let game=document.createElement('p');game.className='pending';game.textContent='Game · Chưa có bài';detail.append(game);detail.scrollIntoView({behavior:'smooth'})}for(let i=1;i<=2;i++)document.querySelector('#t'+i).onclick=()=>{term=i;document.querySelector('#t1').classList.toggle('active',i===1);document.querySelector('#t2').classList.toggle('active',i===2);render()};render();</script></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe2ef">
+  <title>Mrs Trang’s English | Grade 4</title>
+  <style>
+    @font-face {
+      font-family: Fredoka;
+      src: url("grade4/unit1/assets/fredoka.woff2") format("woff2");
+      font-weight: 300 700;
+      font-display: swap;
+    }
+
+    :root {
+      color: #652646;
+      background: #fff6fa;
+      font: 1rem/1.5 system-ui, sans-serif;
+      --round-font: Fredoka, "Arial Rounded MT Bold", system-ui, sans-serif;
+      --focus: #792053;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 10% 12%, #ffdbef 0, transparent 33rem),
+                  linear-gradient(#fff0f7, #fffaf6);
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    :where(a, button):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+
+    .page {
+      width: min(100% - 48px, 1200px);
+      margin-inline: auto;
+      padding-block: 24px 52px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 345px;
+      border: 4px solid #fff7fc;
+      border-radius: 38px;
+      background: #ffcfeb;
+      box-shadow: 0 7px 0 #eaa9cb, 0 16px 34px #ac4e7d25;
+    }
+    .hero-image {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: radial-gradient(ellipse 35% 72% at 50% 23%, #ffe3f4 18%, #ffe3f499 55%, transparent 100%);
+    }
+    .hero-copy {
+      position: relative;
+      padding: 24px 0 60px;
+      text-align: center;
+    }
+    .hero h1 {
+      margin: 0;
+      color: #a91d62;
+      font: 700 clamp(3rem, 6.1vw, 5.45rem)/.95 var(--round-font);
+      letter-spacing: -.035em;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 5px #fff9fd;
+      text-shadow: 0 5px 0 #e69fc3, 0 9px 14px #a0396d42;
+    }
+    .hero h1 span { display: block; }
+    .grade {
+      display: inline-block;
+      margin: 17px 0 0;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: #fff4fc;
+      color: #752550;
+      box-shadow: 0 3px 0 #e2a7c6, inset 0 2px 0 #fff;
+      font: 600 clamp(.76rem, 1.5vw, 1rem)/1.3 var(--round-font);
+      letter-spacing: .075em;
+    }
+    .sparkle {
+      position: absolute;
+      width: 23px;
+      aspect-ratio: 1;
+      background: #fffce2;
+      clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
+      animation: shimmer 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .sparkle:first-of-type { top: 16%; left: -10%; }
+    .sparkle:last-of-type { top: 5%; right: -9%; width: 16px; animation-delay: -1.3s; }
+    @keyframes shimmer {
+      0%, 100% { opacity: .63; transform: scale(.75) rotate(-12deg); }
+      50% { opacity: 1; transform: scale(1.12) rotate(6deg); }
+    }
+
+    .catalog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-block: 36px 20px;
+    }
+    .catalog-header h2, dialog h2 {
+      margin: 0;
+      color: #8f235b;
+      font: 650 clamp(1.8rem, 3.4vw, 2.55rem)/1.12 var(--round-font);
+      letter-spacing: -.025em;
+    }
+    .term-picker {
+      display: flex;
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid #f4cfe3;
+      border-radius: 19px;
+      background: #fce5f1;
+      box-shadow: inset 0 2px 3px #a7557c16;
+    }
+    .term-picker button {
+      min-height: 46px;
+      padding: 8px 17px;
+      border: 0;
+      border-radius: 14px;
+      background: transparent;
+      color: #7c365c;
+      font-weight: 750;
+    }
+    .term-picker button[aria-pressed="true"] {
+      background: linear-gradient(#b73875, #a02461);
+      color: white;
+      box-shadow: inset 0 2px 0 #ffffff42, 0 3px 0 #80204d;
+    }
+
+    .unit-grid {
+      display: grid;
+      gap: 17px;
+    }
+    .available { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .upcoming { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .available:not([hidden]) + .upcoming { margin-top: 22px; }
+
+    .unit-card {
+      --surface: hsl(var(--hue) 74% 96%);
+      --edge: hsl(var(--hue) 50% 77%);
+      --ink: hsl(var(--hue) 57% 26%);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 10px;
+      border: 2px solid hsl(var(--hue) 54% 85%);
+      border-radius: 26px;
+      background: linear-gradient(146deg, #fffdfd, var(--surface) 73%);
+      color: var(--ink);
+      box-shadow: 0 5px 0 var(--edge), 0 10px 18px #6d345b13, inset 0 2px 0 white;
+      text-align: left;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .unit-card:active { transform: translateY(3px); }
+    @media (hover: hover) {
+      .unit-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 0 var(--edge), 0 16px 24px #6d345b1c, inset 0 2px 0 white;
+      }
+    }
+    .card-art {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2.18;
+      object-fit: cover;
+      object-position: var(--art-position, center);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+    .card-content {
+      position: relative;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 12px 7px 8px;
+    }
+    .unit-number {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: hsl(var(--hue) 65% 88%);
+      box-shadow: inset 0 2px 0 #ffffffa3, 0 2px 0 hsl(var(--hue) 46% 81%);
+      font: 650 .97rem/1.35 var(--round-font);
+    }
+    .unit-title {
+      margin: 8px 0 0;
+      font: 650 clamp(1.2rem, 2.55vw, 1.73rem)/1.12 var(--round-font);
+      overflow-wrap: anywhere;
+    }
+    .available .unit-title { padding-right: 36px; }
+    .unit-status {
+      margin-top: auto;
+      padding-top: 7px;
+      color: var(--ink);
+      font-size: .84rem;
+      font-weight: 620;
+    }
+    .available .unit-status { padding-right: 38px; }
+    .unit-arrow {
+      position: absolute;
+      bottom: 6px;
+      right: 4px;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(#fff, hsl(var(--hue) 65% 88%));
+      box-shadow: 0 3px 0 var(--edge);
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .upcoming .unit-card { padding: 3px 9px; }
+    .upcoming .unit-title { font-size: 1.27rem; }
+    .upcoming .unit-status { font-size: .8rem; }
+
+    dialog {
+      width: min(500px, 100% - 28px);
+      max-height: calc(100% - 32px);
+      padding: 22px;
+      border: 2px solid #f4c0de;
+      border-radius: 24px;
+      background: #fff7fb;
+      color: #662b4c;
+      box-shadow: 0 6px 0 #e2a4c6, 0 16px 42px #61244748;
+    }
+    dialog::backdrop { background: #45183370; }
+    dialog h2 { font-size: 1.85rem; overflow-wrap: anywhere; }
+    .lesson-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .lesson-list li {
+      display: grid;
+      gap: 4px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #fbe2ef;
+    }
+    .dialog-close {
+      min-height: 46px;
+      padding: 8px 20px;
+      border: 0;
+      border-radius: 14px;
+      background: #a52c67;
+      color: white;
+      font-weight: 750;
+      box-shadow: 0 3px 0 #79204a;
+    }
+
+    @media (max-width: 850px) {
+      .upcoming { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero { min-height: 280px; }
+    }
+    @media (max-width: 640px) {
+      .page { width: calc(100% - 28px); padding-block: 14px 34px; }
+      .hero { min-height: 0; border-radius: 26px; }
+      .hero-copy { padding: 20px 0 10px; }
+      .hero h1 {
+        font-size: clamp(2.65rem, 10vw, 4.2rem);
+        -webkit-text-stroke-width: 3px;
+      }
+      .hero::before { display: none; }
+      .hero-image {
+        position: static;
+        width: 100%;
+        height: auto;
+      }
+      .grade { margin-top: 11px; }
+      .sparkle { width: 14px; }
+      .sparkle:last-of-type { width: 11px; }
+      .catalog-header { margin-block: 26px 15px; }
+      .available { grid-template-columns: 1fr; }
+      .upcoming { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .unit-grid { gap: 14px; }
+      .available .unit-card {
+        display: grid;
+        grid-template-columns: minmax(0, .75fr) minmax(0, 1fr);
+        gap: 9px;
+        min-height: 131px;
+        border-radius: 21px;
+        padding: 8px;
+      }
+      .card-art { aspect-ratio: auto; height: 100%; min-height: 105px; }
+      .card-content { padding: 5px 2px 5px 1px; }
+      .available .unit-title { font-size: clamp(1.12rem, 4.8vw, 1.6rem); padding: 0; }
+      .available .unit-status { padding-right: 0; }
+      .unit-arrow { display: none; }
+      .upcoming .card-content { padding: 9px 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sparkle { animation: none; }
+      .unit-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-copy" lang="en">
+        <i class="sparkle" aria-hidden="true"></i>
+        <i class="sparkle" aria-hidden="true"></i>
+        <h1>Mrs Trang’s <span>English</span></h1>
+        <p class="grade">GRADE 4 · GLOBAL SUCCESS</p>
+      </div>
+      <img class="hero-image" src="grade4/unit1/assets/game/banner.webp" alt="" width="1672" height="525" fetchpriority="high">
+    </header>
+
+    <main aria-labelledby="unit-heading">
+      <div class="catalog-header">
+        <h2 id="unit-heading">Chọn Unit</h2>
+        <div class="term-picker" role="group" aria-label="Chọn học kỳ">
+          <button type="button" data-term="1" aria-pressed="true">Học kỳ 1</button>
+          <button type="button" data-term="2" aria-pressed="false">Học kỳ 2</button>
+        </div>
+      </div>
+      <div class="unit-grid available" id="available-units"></div>
+      <div class="unit-grid upcoming" id="upcoming-units"></div>
+    </main>
+
+    <dialog id="unit-details" aria-labelledby="unit-details-title">
+      <h2 id="unit-details-title"></h2>
+      <p>Chưa có bài tập cho Unit này.</p>
+      <ul class="lesson-list">
+        <li><strong>Lesson 1</strong><span>Part 4 · Part 5</span></li>
+        <li><strong>Lesson 2</strong><span>Part 4 · Part 5</span></li>
+        <li><strong>Lesson 3</strong><span>Part 4 · Part 5</span></li>
+        <li><strong>Game</strong></li>
+      </ul>
+      <form method="dialog"><button class="dialog-close" autofocus>Đóng</button></form>
+    </dialog>
+  </div>
+
+  <script>
+    const units = [
+      { title: 'My friends', hue: 331, art: 'assets/part5-1.webp', position: 'center 45%' },
+      { title: 'Time and daily routines', hue: 172, art: 'assets/hero.webp' },
+      { title: 'My week', hue: 269, art: 'assets/hero.webp' },
+      { title: 'My birthday party', hue: 30 },
+      { title: 'Things we can do', hue: 49 },
+      { title: 'Our school facilities', hue: 202 },
+      { title: 'Our timetables', hue: 97 },
+      { title: 'My favourite subjects', hue: 309 },
+      { title: 'Our sports day', hue: 12 },
+      { title: 'Our summer holidays', hue: 189 },
+      { title: 'My home', hue: 352 },
+      { title: 'Jobs', hue: 244 },
+      { title: 'Appearance', hue: 286 },
+      { title: 'Daily activities', hue: 72 },
+      { title: 'My family’s weekends', hue: 47 },
+      { title: 'Weather', hue: 216 },
+      { title: 'In the city', hue: 155 },
+      { title: 'At the shopping centre', hue: 321 },
+      { title: 'The animal world', hue: 122 },
+      { title: 'At summer camp', hue: 22 },
+    ];
+
+    const available = document.querySelector('#available-units');
+    const upcoming = document.querySelector('#upcoming-units');
+    const details = document.querySelector('#unit-details');
+    const detailsTitle = document.querySelector('#unit-details-title');
+    const termButtons = document.querySelectorAll('[data-term]');
+
+    function makeCard(unit, number) {
+      const folder = `grade4/unit${number}/`;
+      const card = document.createElement(unit.art ? 'a' : 'button');
+      card.className = 'unit-card';
+      card.style.setProperty('--hue', unit.hue);
+      if (unit.art) {
+        card.href = folder + 'index.html';
+        const image = document.createElement('img');
+        image.className = 'card-art';
+        image.src = folder + unit.art;
+        image.alt = '';
+        image.decoding = 'async';
+        if (unit.position) image.style.setProperty('--art-position', unit.position);
+        card.append(image);
+      } else {
+        card.type = 'button';
+        card.setAttribute('aria-haspopup', 'dialog');
+        card.addEventListener('click', () => {
+          detailsTitle.textContent = `Unit ${number} · ${unit.title}`;
+          details.showModal();
+        });
+      }
+
+      const content = document.createElement('span');
+      content.className = 'card-content';
+      content.innerHTML = `
+        <span class="unit-number" lang="en">Unit ${number}</span>
+        <strong class="unit-title" lang="en"></strong>
+        <span class="unit-status">${unit.art ? '6 bài tập · 1 game' : 'Chưa có bài tập'}</span>
+        ${unit.art ? '<span class="unit-arrow" aria-hidden="true">→</span>' : ''}
+      `;
+      content.querySelector('.unit-title').textContent = unit.title;
+      card.append(content);
+      return card;
+    }
+
+    function showTerm(term) {
+      const first = (term - 1) * 10;
+      available.replaceChildren();
+      upcoming.replaceChildren();
+      units.slice(first, first + 10).forEach((unit, index) => {
+        const grid = unit.art ? available : upcoming;
+        grid.append(makeCard(unit, first + index + 1));
+      });
+      available.hidden = !available.childElementCount;
+      termButtons.forEach(button => {
+        button.setAttribute('aria-pressed', Number(button.dataset.term) === term);
+      });
+    }
+
+    termButtons.forEach(button => {
+      button.addEventListener('click', () => showTerm(Number(button.dataset.term)));
+    });
+    showTerm(1);
+  </script>
+</body>
+</html>
