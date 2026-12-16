@@ -151,7 +151,7 @@
       display: grid;
       gap: 17px;
     }
-    .available { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .available { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
     .upcoming { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .available:not([hidden]) + .upcoming { margin-top: 22px; }
 
@@ -362,7 +362,7 @@
       { title: 'My friends', hue: 331, art: 'assets/part5-1.webp', position: 'center 45%' },
       { title: 'Time and daily routines', hue: 172, art: 'assets/hero.webp' },
       { title: 'My week', hue: 269, art: 'assets/hero.webp' },
-      { title: 'My birthday party', hue: 30 },
+      { title: 'My birthday party', hue: 42, art: 'assets/hero.webp', position: 'center 55%' },
       { title: 'Things we can do', hue: 49 },
       { title: 'Our school facilities', hue: 202 },
       { title: 'Our timetables', hue: 97 },
