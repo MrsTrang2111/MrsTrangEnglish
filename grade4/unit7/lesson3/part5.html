@@ -860,6 +860,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 }
 </style>
   <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -890,6 +891,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
   <p>I have <input type="text" class="answer gap wide" aria-label="Second subject" aria-describedby="feedback-5" autocomplete="off" spellcheck="false" maxlength="42"><small class="feedback" id="feedback-5" hidden></small> on <input type="text" class="answer gap long" aria-label="Days for the second subject" aria-describedby="feedback-6" autocomplete="off" spellcheck="false" maxlength="42"><small class="feedback" id="feedback-6" hidden></small>.</p>
   <p>I like <input type="text" class="answer gap wide" aria-label="Your favourite subject" aria-describedby="feedback-7" autocomplete="off" spellcheck="false" maxlength="42"><small class="feedback" id="feedback-7" hidden></small> very much.</p>
 </article></div>
+    <details class="writing-checklist">
+      <summary>Check your own writing</summary>
+      <p>Tick what you’ve checked.</p>
+      <label><input type="checkbox"> <span>I wrote what subject I have today.</span></label>
+      <label><input type="checkbox"> <span>I matched each subject to the right day or days.</span></label>
+      <label><input type="checkbox"> <span>I wrote what subject I like and used capital letters for the days.</span></label>
+    </details>
     <div class="actions">
       <button class="primary" type="submit">Check my writing</button>
       <button class="secondary" id="reset" type="reset">Start again</button>
@@ -1235,5 +1243,6 @@ if (track) {
 }
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>

@@ -915,6 +915,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 }
 </style>
   <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -948,6 +949,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
       <p>On Sundays, I <input type="text" class="answer gap sundays" aria-label="What you do on Sundays" aria-describedby="feedback-4" autocomplete="off" spellcheck="false" maxlength="80"><small class="feedback" id="feedback-4" hidden></small>.</p>
       <p>What do you do at the weekend?</p>
     </article></div>
+    <details class="writing-checklist">
+      <summary>Check your own writing</summary>
+      <p>Tick what you’ve checked.</p>
+      <label><input type="checkbox"> <span>I wrote my name and the days I go to school.</span></label>
+      <label><input type="checkbox"> <span>I wrote when I do housework and what I do on Sundays.</span></label>
+      <label><input type="checkbox"> <span>I checked the capital letters in the days of the week.</span></label>
+    </details>
     <div class="actions">
       <button class="primary" type="submit">Check my writing</button>
       <button class="secondary" id="reset" type="reset">Start again</button>
@@ -1290,5 +1298,6 @@ if (track) {
 }
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>

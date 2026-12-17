@@ -394,6 +394,7 @@ details p { margin-top: .45em; }
 }
 </style>
   <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -423,6 +424,13 @@ details p { margin-top: .45em; }
         <p>And this is <input class="answer gap wide" aria-label="Second friend’s name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="35" aria-describedby="feedback-5"><small class="feedback" id="feedback-5" hidden></small>.
           <select class="answer gap pronoun" aria-label="Second friend’s pronoun"><option value="">He / She</option><option>He</option><option>She</option></select> is from <input class="answer gap wide" aria-label="Second friend’s country" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="35" aria-describedby="feedback-6"><small class="feedback" id="feedback-6" hidden></small>.</p>
       </div></div>
+    <details class="writing-checklist">
+      <summary>Check your own writing</summary>
+      <p>Tick what you’ve checked.</p>
+      <label><input type="checkbox"> <span>I wrote my name and age.</span></label>
+      <label><input type="checkbox"> <span>I wrote two friends’ names and countries.</span></label>
+      <label><input type="checkbox"> <span>I chose He or She for each friend and used capital letters for names and countries.</span></label>
+    </details>
     <div class="actions">
       <button class="primary" type="submit">Check my writing</button>
       <button class="secondary" id="reset" type="reset">Start again</button>
@@ -760,5 +768,6 @@ if (track) {
 }
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>

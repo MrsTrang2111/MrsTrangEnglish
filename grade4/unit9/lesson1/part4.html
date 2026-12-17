@@ -911,6 +911,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 }
 </style>
 <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -938,6 +939,14 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
       <span id="audio-status" role="status"></span>
     </div>
   
+  <section class="question-replay" aria-labelledby="question-replay-label">
+    <p id="question-replay-label">Replay a question</p>
+    <div class="question-replay-buttons">
+      <button class="secondary" type="button" data-start="12.04" data-end="20.21" aria-label="Replay question 1" aria-pressed="false">1</button>
+      <button class="secondary" type="button" data-start="21.57" data-end="35.17" aria-label="Replay question 2" aria-pressed="false">2</button>
+      <button class="secondary" type="button" data-start="36.42" data-end="46.73" aria-label="Replay question 3" aria-pressed="false">3</button>
+    </div>
+  </section>
   <form novalidate data-mode="standard" data-missing="Match all three pupils to their months.">
     <div class="grid sports-matching"><article class="card sports-person">
  <fieldset aria-describedby="feedback-1"><legend class="sr-only">Pupil 1</legend>
@@ -1356,5 +1365,6 @@ form.addEventListener('reset', () => {
 renderMatches();
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>

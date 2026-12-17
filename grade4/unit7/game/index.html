@@ -1021,8 +1021,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 @media (prefers-reduced-motion: reduce) {
   #crossword-meter::-webkit-progress-value { transition: none; }
 }
+@media (min-width: 741px) {
+  .crossword-grid { grid-column: 1; grid-row: 1; }
+  .crossword-panel { grid-column: 2; grid-row: 1; }
+}
 </style>
   <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -1042,11 +1047,15 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
     <span id="crossword-count"></span>
   </div>
   <div class="card crossword-layout">
-    <div class="crossword-grid" id="crossword-grid" role="group" aria-label="Crossword"><span class="cw-cell" data-cell="0-8" style="grid-area:1/9" data-given="E"><small class="cw-index">4</small>E</span><span class="cw-cell" data-cell="1-2" style="grid-area:2/3" data-given="S">S</span><span class="cw-cell" data-cell="1-4" style="grid-area:2/5" data-given="S"><small class="cw-index">1</small>S</span><button class="cw-cell is-blank" data-cell="1-5" style="grid-area:2/6" type="button" data-label="Word 1, letter 2" aria-label="Word 1, letter 2, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="1-6" style="grid-area:2/7" data-given="I">I</span><button class="cw-cell is-blank" data-cell="1-7" style="grid-area:2/8" type="button" data-label="Word 1, letter 4" aria-label="Word 1, letter 4, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="1-8" style="grid-area:2/9" data-given="N">N</span><button class="cw-cell is-blank" data-cell="1-9" style="grid-area:2/10" type="button" data-label="Word 1, letter 6" aria-label="Word 1, letter 6, empty" aria-pressed="false"></button><button class="cw-cell is-blank" data-cell="1-10" style="grid-area:2/11" type="button" data-label="Word 1, letter 7" aria-label="Word 1, letter 7, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="2-2" style="grid-area:3/3" data-given="U">U</span><span class="cw-cell" data-cell="2-8" style="grid-area:3/9" data-given="G">G</span><span class="cw-cell" data-cell="3-2" style="grid-area:4/3" data-given="B">B</span><button class="cw-cell is-blank" data-cell="3-8" style="grid-area:4/9" type="button" data-label="Word 4, letter 4" aria-label="Word 4, letter 4, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="4-2" style="grid-area:5/3" data-given="J">J</span><button class="cw-cell is-blank" data-cell="4-8" style="grid-area:5/9" type="button" data-label="Word 4, letter 5" aria-label="Word 4, letter 5, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="5-0" style="grid-area:6/1" data-given="V"><small class="cw-index">2</small>V</span><button class="cw-cell is-blank" data-cell="5-1" style="grid-area:6/2" type="button" data-label="Word 2, letter 2" aria-label="Word 2, letter 2, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="5-2" style="grid-area:6/3" data-given="E">E</span><span class="cw-cell" data-cell="5-3" style="grid-area:6/4" data-given="T">T</span><button class="cw-cell is-blank" data-cell="5-4" style="grid-area:6/5" type="button" data-label="Word 2, letter 5" aria-label="Word 2, letter 5, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="5-5" style="grid-area:6/6" data-given="A">A</span><span class="cw-cell" data-cell="5-6" style="grid-area:6/7" data-given="M">M</span><button class="cw-cell is-blank" data-cell="5-7" style="grid-area:6/8" type="button" data-label="Word 2, letter 8" aria-label="Word 2, letter 8, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="5-8" style="grid-area:6/9" data-given="S">S</span><button class="cw-cell is-blank" data-cell="5-9" style="grid-area:6/10" type="button" data-label="Word 2, letter 10" aria-label="Word 2, letter 10, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="6-2" style="grid-area:7/3" data-given="C">C</span><span class="cw-cell" data-cell="6-8" style="grid-area:7/9" data-given="H">H</span><span class="cw-cell" data-cell="7-0" style="grid-area:8/1" data-given="M"><small class="cw-index">3</small>M</span><button class="cw-cell is-blank" data-cell="7-1" style="grid-area:8/2" type="button" data-label="Word 3, letter 2" aria-label="Word 3, letter 2, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="7-2" style="grid-area:8/3" data-given="T">T</span><button class="cw-cell is-blank" data-cell="7-3" style="grid-area:8/4" type="button" data-label="Word 3, letter 4" aria-label="Word 3, letter 4, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="7-4" style="grid-area:8/5" data-given="S">S</span><span class="cw-cell" data-cell="8-2" style="grid-area:9/3" data-given="S">S</span></div>
     <section class="crossword-panel" aria-label="Book clues">
       <div id="crossword-clues" class="crossword-clues"><button type="button" class="clue-card" data-word="1" aria-pressed="false" aria-label="Word 1 across, Khoa học 4"><span class="clue-number" aria-hidden="true">1</span><span class="subject-book"><img src="../assets/science.webp" alt="" width="440" height="440"><b lang="vi">Khoa học 4</b></span></button><button type="button" class="clue-card" data-word="2" aria-pressed="false" aria-label="Word 2 across, Tiếng Việt 4"><span class="clue-number" aria-hidden="true">2</span><span class="subject-book"><img src="../assets/vietnamese.webp" alt="" width="440" height="440"><b lang="vi">Tiếng Việt 4</b></span></button><button type="button" class="clue-card" data-word="3" aria-pressed="false" aria-label="Word 3 across, Toán 4"><span class="clue-number" aria-hidden="true">3</span><span class="subject-book"><img src="../assets/maths.webp" alt="" width="440" height="440"><b lang="vi">Toán 4</b></span></button><button type="button" class="clue-card" data-word="4" aria-pressed="false" aria-label="Word 4 down, Tiếng Anh 4"><span class="clue-number" aria-hidden="true">4</span><span class="subject-book"><img src="../assets/english.webp" alt="" width="440" height="440"><b lang="vi">Tiếng Anh 4</b></span></button></div>
       <div id="crossword-entry">
         <h2 id="clue-label"></h2>
+        <div class="crossword-position" role="group" aria-label="Choose a blank">
+          <button type="button" class="secondary" id="previous-blank" aria-label="Previous blank">←</button>
+          <span id="blank-position" aria-live="polite"></span>
+          <button type="button" class="secondary" id="next-blank" aria-label="Next blank">→</button>
+        </div>
         <div id="letter-bank" class="letter-bank" role="group" aria-label="Choose a letter"></div>
         <div class="crossword-check">
           <button type="button" id="erase-letter" aria-label="Erase this letter">⌫</button>
@@ -1055,6 +1064,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
       </div>
       <p id="crossword-feedback" role="status"></p>
     </section>
+    <div class="crossword-grid" id="crossword-grid" role="group" aria-label="Crossword"><span class="cw-cell" data-cell="0-8" style="grid-area:1/9" data-given="E"><small class="cw-index">4</small>E</span><span class="cw-cell" data-cell="1-2" style="grid-area:2/3" data-given="S">S</span><span class="cw-cell" data-cell="1-4" style="grid-area:2/5" data-given="S"><small class="cw-index">1</small>S</span><button class="cw-cell is-blank" data-cell="1-5" style="grid-area:2/6" type="button" data-label="Word 1, letter 2" aria-label="Word 1, letter 2, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="1-6" style="grid-area:2/7" data-given="I">I</span><button class="cw-cell is-blank" data-cell="1-7" style="grid-area:2/8" type="button" data-label="Word 1, letter 4" aria-label="Word 1, letter 4, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="1-8" style="grid-area:2/9" data-given="N">N</span><button class="cw-cell is-blank" data-cell="1-9" style="grid-area:2/10" type="button" data-label="Word 1, letter 6" aria-label="Word 1, letter 6, empty" aria-pressed="false"></button><button class="cw-cell is-blank" data-cell="1-10" style="grid-area:2/11" type="button" data-label="Word 1, letter 7" aria-label="Word 1, letter 7, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="2-2" style="grid-area:3/3" data-given="U">U</span><span class="cw-cell" data-cell="2-8" style="grid-area:3/9" data-given="G">G</span><span class="cw-cell" data-cell="3-2" style="grid-area:4/3" data-given="B">B</span><button class="cw-cell is-blank" data-cell="3-8" style="grid-area:4/9" type="button" data-label="Word 4, letter 4" aria-label="Word 4, letter 4, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="4-2" style="grid-area:5/3" data-given="J">J</span><button class="cw-cell is-blank" data-cell="4-8" style="grid-area:5/9" type="button" data-label="Word 4, letter 5" aria-label="Word 4, letter 5, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="5-0" style="grid-area:6/1" data-given="V"><small class="cw-index">2</small>V</span><button class="cw-cell is-blank" data-cell="5-1" style="grid-area:6/2" type="button" data-label="Word 2, letter 2" aria-label="Word 2, letter 2, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="5-2" style="grid-area:6/3" data-given="E">E</span><span class="cw-cell" data-cell="5-3" style="grid-area:6/4" data-given="T">T</span><button class="cw-cell is-blank" data-cell="5-4" style="grid-area:6/5" type="button" data-label="Word 2, letter 5" aria-label="Word 2, letter 5, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="5-5" style="grid-area:6/6" data-given="A">A</span><span class="cw-cell" data-cell="5-6" style="grid-area:6/7" data-given="M">M</span><button class="cw-cell is-blank" data-cell="5-7" style="grid-area:6/8" type="button" data-label="Word 2, letter 8" aria-label="Word 2, letter 8, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="5-8" style="grid-area:6/9" data-given="S">S</span><button class="cw-cell is-blank" data-cell="5-9" style="grid-area:6/10" type="button" data-label="Word 2, letter 10" aria-label="Word 2, letter 10, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="6-2" style="grid-area:7/3" data-given="C">C</span><span class="cw-cell" data-cell="6-8" style="grid-area:7/9" data-given="H">H</span><span class="cw-cell" data-cell="7-0" style="grid-area:8/1" data-given="M"><small class="cw-index">3</small>M</span><button class="cw-cell is-blank" data-cell="7-1" style="grid-area:8/2" type="button" data-label="Word 3, letter 2" aria-label="Word 3, letter 2, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="7-2" style="grid-area:8/3" data-given="T">T</span><button class="cw-cell is-blank" data-cell="7-3" style="grid-area:8/4" type="button" data-label="Word 3, letter 4" aria-label="Word 3, letter 4, empty" aria-pressed="false"></button><span class="cw-cell" data-cell="7-4" style="grid-area:8/5" data-given="S">S</span><span class="cw-cell" data-cell="8-2" style="grid-area:9/3" data-given="S">S</span></div>
   </div>
   <section class="card practice-speaking" id="practice-speaking" hidden>
     <h2>Ask and answer</h2>
@@ -1190,6 +1200,10 @@ const count = document.querySelector('#crossword-count');
 const clueLabel = document.querySelector('#clue-label');
 const status = document.querySelector('#crossword-feedback');
 const entry = document.querySelector('#crossword-entry');
+const blankPosition = document.querySelector('#blank-position');
+const previousBlank = document.querySelector('#previous-blank');
+const nextBlank = document.querySelector('#next-blank');
+const compactCrossword = matchMedia('(max-width: 740px)');
 const check = document.querySelector('#check-word');
 const erase = document.querySelector('#erase-letter');
 const restart = document.querySelector('#crossword-restart');
@@ -1249,7 +1263,27 @@ function editableCells() {
   return activeWord ? activeWord.cells.filter(cell => !tiles.get(cell).dataset.given) : [];
 }
 
+function moveBlank(direction) {
+  const blanks = editableCells();
+  const adjacent = blanks[blanks.indexOf(activeCell) + direction];
+  if (activeCell && adjacent) {
+    activeCell = adjacent;
+    paintFocus();
+  }
+}
+
+function focusEntry() {
+  const target = compactCrossword.matches ? bank.querySelector('button') : tiles.get(activeCell);
+  target?.focus({ preventScroll: true });
+}
+
 function paintFocus() {
+  const blanks = editableCells();
+  const index = blanks.indexOf(activeCell);
+  const letter = activeCell ? value(activeCell) : '';
+  blankPosition.textContent = index >= 0 ? `Blank ${index + 1} of ${blanks.length} · ${letter || '—'}` : '';
+  previousBlank.setAttribute('aria-disabled', String(index <= 0));
+  nextBlank.setAttribute('aria-disabled', String(index < 0 || index >= blanks.length - 1));
   for (const [cell, tile] of tiles) {
     tile.classList.toggle('is-active', activeWord?.cells.includes(cell) ?? false);
     tile.classList.toggle('is-wrong', mistakes.has(cell));
@@ -1291,7 +1325,7 @@ function chooseWord(word, focus = false) {
     button.setAttribute('aria-pressed', String(Number(button.dataset.word) === word.number));
   });
   paintFocus();
-  if (focus) tiles.get(activeCell).focus({ preventScroll: true });
+  if (focus) focusEntry();
 }
 
 function enterLetter(letter, focus = false) {
@@ -1304,7 +1338,7 @@ function enterLetter(letter, focus = false) {
   const later = blanks.slice(blanks.indexOf(activeCell) + 1);
   activeCell = [...later, ...blanks].find(cell => !value(cell) || mistakes.has(cell)) ?? activeCell;
   paintFocus();
-  if (focus) tiles.get(activeCell).focus({ preventScroll: true });
+  if (focus) focusEntry();
 }
 
 function eraseLetter() {
@@ -1341,6 +1375,8 @@ bank.addEventListener('click', event => {
   if (button) enterLetter(button.dataset.letter);
 });
 erase.addEventListener('click', eraseLetter);
+previousBlank.addEventListener('click', () => moveBlank(-1));
+nextBlank.addEventListener('click', () => moveBlank(1));
 
 puzzle.addEventListener('keydown', event => {
   if (!activeWord || event.ctrlKey || event.metaKey || event.altKey ||
@@ -1353,11 +1389,8 @@ puzzle.addEventListener('keydown', event => {
     eraseLetter();
   } else if (event.key.startsWith('Arrow')) {
     event.preventDefault();
-    const blanks = editableCells();
-    const move = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1;
-    activeCell = blanks[blanks.indexOf(activeCell) + move] ?? activeCell;
-    paintFocus();
-    tiles.get(activeCell).focus({ preventScroll: true });
+    moveBlank(['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1);
+    focusEntry();
   }
 });
 
@@ -1370,7 +1403,7 @@ check.addEventListener('click', () => {
     activeCell = empty;
     paintFocus();
     feedback('Fill all the empty squares in this word.');
-    tiles.get(empty).focus({ preventScroll: true });
+    focusEntry();
     return;
   }
 
@@ -1384,7 +1417,7 @@ check.addEventListener('click', () => {
     paintFocus();
     feedback('✗ Check the marked letters. ' + word.hint, 'wrong');
     playResult(false);
-    tiles.get(activeCell).focus({ preventScroll: true });
+    focusEntry();
     return;
   }
 
@@ -1407,7 +1440,7 @@ check.addEventListener('click', () => {
   if (next) {
     chooseWord(next);
     feedback('✓ Correct! ' + word.spoken + '. Now try word ' + next.number + '.', 'correct');
-    tiles.get(activeCell).focus({ preventScroll: true });
+    focusEntry();
   } else {
     activeWord = activeCell = null;
     paintFocus();

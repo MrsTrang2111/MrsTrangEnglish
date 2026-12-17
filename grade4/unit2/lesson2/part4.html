@@ -690,6 +690,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 }
 </style>
   <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -717,6 +718,15 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
       <span id="audio-status" role="status"></span>
     </div>
   
+  <section class="question-replay" aria-labelledby="question-replay-label">
+    <p id="question-replay-label">Replay a question</p>
+    <div class="question-replay-buttons">
+      <button class="secondary" type="button" data-start="11.71" data-end="20.81" aria-label="Replay question 1" aria-pressed="false">1</button>
+      <button class="secondary" type="button" data-start="22.41" data-end="31.69" aria-label="Replay question 2" aria-pressed="false">2</button>
+      <button class="secondary" type="button" data-start="32.97" data-end="41.25" aria-label="Replay question 3" aria-pressed="false">3</button>
+      <button class="secondary" type="button" data-start="42.43" data-end="52.18" aria-label="Replay question 4" aria-pressed="false">4</button>
+    </div>
+  </section>
   <form novalidate data-mode="standard">
     <div class="grid part4"><article class="card listening-card">
           <span class="routine-visual">
@@ -1117,5 +1127,6 @@ if (track) {
 }
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>

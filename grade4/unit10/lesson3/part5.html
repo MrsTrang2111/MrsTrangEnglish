@@ -837,6 +837,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 }
 </style>
 <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -865,6 +866,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 <p>The <input type="text" class="answer gap wide" aria-label="What was beautiful?" aria-describedby="feedback-3" autocomplete="off" spellcheck="false" maxlength="42"><small class="feedback" id="feedback-3" hidden></small> was beautiful. The food was <input type="text" class="answer gap wide" aria-label="How was the food?" aria-describedby="feedback-4" autocomplete="off" spellcheck="false" maxlength="42"><small class="feedback" id="feedback-4" hidden></small>.</p>
 <p>The people were <input type="text" class="answer gap wide" aria-label="How were the people?" aria-describedby="feedback-5" autocomplete="off" spellcheck="false" maxlength="42"><small class="feedback" id="feedback-5" hidden></small>. My holiday was great!</p>
 </article></div>
+    <details class="writing-checklist">
+      <summary>Check your own writing</summary>
+      <p>Tick what you’ve checked.</p>
+      <label><input type="checkbox"> <span>I wrote where I was last summer.</span></label>
+      <label><input type="checkbox"> <span>I described the place, the food and the people.</span></label>
+      <label><input type="checkbox"> <span>I checked the spelling of the place name and read my sentences again.</span></label>
+    </details>
     <div class="actions">
       <button class="primary" type="submit">Check my writing</button>
       <button class="secondary" id="reset" type="reset">Start again</button>
@@ -1210,5 +1218,6 @@ if (track) {
 }
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>

@@ -828,6 +828,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 }
 </style>
   <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -860,6 +861,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
   <p>Ben can <input type="text" class="answer gap wide" aria-label="What Ben can do" aria-describedby="feedback-2" autocomplete="off" spellcheck="false" maxlength="42"><small class="feedback" id="feedback-2" hidden></small>, but he can’t sing.</p>
   <p>I can <input type="text" class="answer gap wide" aria-label="What you can do" aria-describedby="feedback-3" autocomplete="off" spellcheck="false" maxlength="80"><small class="feedback" id="feedback-3" hidden></small>, but I can’t <input type="text" class="answer gap wide" aria-label="What you cannot do" aria-describedby="feedback-4" autocomplete="off" spellcheck="false" maxlength="80"><small class="feedback" id="feedback-4" hidden></small>.</p>
 </article></div>
+    <details class="writing-checklist">
+      <summary>Check your own writing</summary>
+      <p>Tick what you’ve checked.</p>
+      <label><input type="checkbox"> <span>I checked the pictures to see what Lucy and Ben can or can’t do.</span></label>
+      <label><input type="checkbox"> <span>I wrote one thing I can do and one thing I can’t do.</span></label>
+      <label><input type="checkbox"> <span>I used an action word after can and can’t.</span></label>
+    </details>
     <div class="actions">
       <button class="primary" type="submit">Check my writing</button>
       <button class="secondary" id="reset" type="reset">Start again</button>
@@ -1205,5 +1213,6 @@ if (track) {
 }
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>

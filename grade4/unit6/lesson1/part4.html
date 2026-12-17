@@ -812,6 +812,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 }
 </style>
   <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -839,6 +840,15 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
       <span id="audio-status" role="status"></span>
     </div>
   
+  <section class="question-replay" aria-labelledby="question-replay-label">
+    <p id="question-replay-label">Replay a question</p>
+    <div class="question-replay-buttons">
+      <button class="secondary" type="button" data-start="12.48" data-end="18.98" aria-label="Replay question 1" aria-pressed="false">1</button>
+      <button class="secondary" type="button" data-start="20.31" data-end="27.14" aria-label="Replay question 2" aria-pressed="false">2</button>
+      <button class="secondary" type="button" data-start="28.38" data-end="38.84" aria-label="Replay question 3" aria-pressed="false">3</button>
+      <button class="secondary" type="button" data-start="39.99" data-end="48.66" aria-label="Replay question 4" aria-pressed="false">4</button>
+    </div>
+  </section>
   <form novalidate data-mode="standard" data-missing="Choose a number for each picture.">
     <div class="grid part4"><article class="card numbering-card">
   <h2 class="marker">a</h2>
@@ -1222,5 +1232,6 @@ if (track) {
 }
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>

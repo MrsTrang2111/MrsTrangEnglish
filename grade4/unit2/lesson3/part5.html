@@ -690,6 +690,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 }
 </style>
   <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -719,6 +720,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
       <p>I go to school at <input type="text" class="answer gap wide" aria-label="Time I go to school" aria-describedby="feedback-3" autocomplete="off" spellcheck="false" maxlength="42"><small class="feedback" id="feedback-3" hidden></small>.</p>
       <p>What about you? What time do you go to school?</p>
     </article></div>
+    <details class="writing-checklist">
+      <summary>Check your own writing</summary>
+      <p>Tick what you’ve checked.</p>
+      <label><input type="checkbox"> <span>I wrote the times I get up, have breakfast and go to school.</span></label>
+      <label><input type="checkbox"> <span>I used at before each time.</span></label>
+      <label><input type="checkbox"> <span>I checked how I wrote each time, for example six o’clock.</span></label>
+    </details>
     <div class="actions">
       <button class="primary" type="submit">Check my writing</button>
       <button class="secondary" id="reset" type="reset">Start again</button>
@@ -1061,5 +1069,6 @@ if (track) {
 }
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>

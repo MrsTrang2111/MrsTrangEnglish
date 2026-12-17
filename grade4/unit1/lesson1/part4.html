@@ -394,6 +394,7 @@ details p { margin-top: .45em; }
 }
 </style>
   <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -420,6 +421,15 @@ details p { margin-top: .45em; }
       <span id="audio-status" role="status"></span>
     </div>
   
+  <section class="question-replay" aria-labelledby="question-replay-label">
+    <p id="question-replay-label">Replay a question</p>
+    <div class="question-replay-buttons">
+      <button class="secondary" type="button" data-start="12.02" data-end="21.42" aria-label="Replay question 1" aria-pressed="false">1</button>
+      <button class="secondary" type="button" data-start="22.95" data-end="31.42" aria-label="Replay question 2" aria-pressed="false">2</button>
+      <button class="secondary" type="button" data-start="33.26" data-end="40.05" aria-label="Replay question 3" aria-pressed="false">3</button>
+      <button class="secondary" type="button" data-start="40.78" data-end="48.37" aria-label="Replay question 4" aria-pressed="false">4</button>
+    </div>
+  </section>
   <form novalidate data-mode="standard">
     <div class="grid part4">
       <article class="card listening-card">
@@ -795,5 +805,6 @@ if (track) {
 }
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>

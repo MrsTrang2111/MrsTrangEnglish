@@ -911,6 +911,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 }
 </style>
 <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -942,6 +943,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
   The teachers <input type="text" class="answer gap long" aria-label="What the teachers play" aria-describedby="feedback-4" autocomplete="off" spellcheck="false" maxlength="65"><small class="feedback" id="feedback-4" hidden></small>.</p>
   <p>We all love our sports day.</p>
 </article></div>
+    <details class="writing-checklist">
+      <summary>Check your own writing</summary>
+      <p>Tick what you’ve checked.</p>
+      <label><input type="checkbox"> <span>I wrote the sports day month with a capital letter.</span></label>
+      <label><input type="checkbox"> <span>I wrote what the girls, boys and teachers do.</span></label>
+      <label><input type="checkbox"> <span>I read the sentences again to check the sports and action words.</span></label>
+    </details>
     <div class="actions">
       <button class="primary" type="submit">Check my writing</button>
       <button class="secondary" id="reset" type="reset">Start again</button>
@@ -1287,5 +1295,6 @@ if (track) {
 }
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>

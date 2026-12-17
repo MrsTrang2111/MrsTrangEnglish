@@ -1,0 +1,96 @@
+.writing-checklist,
+.question-replay {
+  border: 1px solid currentColor;
+  border-radius: 16px;
+  color: var(--ink, #253046);
+  background: rgb(255 255 255 / 68%);
+}
+.writing-checklist {
+  margin-block: 1rem;
+  padding-inline: clamp(12px, 2vw, 22px);
+  font-size: clamp(1.02rem, 1.6vw, 1.24rem);
+}
+.writing-checklist summary {
+  padding-block: 12px;
+  cursor: pointer;
+  font-weight: 650;
+}
+.writing-checklist p { margin-block: 0 4px; }
+.writing-checklist label {
+  display: flex;
+  gap: .65em;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 6px;
+  cursor: pointer;
+}
+.writing-checklist label:last-child { margin-bottom: 8px; }
+.writing-checklist input[type="checkbox"] {
+  flex: 0 0 1.15em;
+  width: 1.15em;
+  height: 1.15em;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--ink, #253046);
+}
+.question-replay {
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 1rem;
+  padding: 9px 13px 12px;
+  text-align: center;
+}
+.question-replay p {
+  margin: 0 0 6px;
+  font-size: clamp(1.02rem, 1.6vw, 1.23rem);
+  font-weight: 650;
+}
+.question-replay-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.question-replay-buttons button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 5px 13px;
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+}
+.question-replay-buttons button[aria-pressed="true"] {
+  background: var(--ink, #253046);
+  color: white;
+}
+
+.crossword-position { display: none; }
+@media (max-width: 740px) {
+  .crossword-panel { grid-row: 1; }
+  .crossword-grid { grid-row: 2; }
+  .crossword-layout #clue-label {
+    margin-block: 6px;
+    font-size: 1.2rem;
+  }
+  .crossword-position {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 650;
+  }
+  .crossword-position button {
+    padding: 0;
+    min-width: 48px;
+    min-height: 48px;
+    font-size: 1.35rem;
+  }
+  .crossword-position button[aria-disabled="true"] { opacity: .55; }
+  .crossword-panel .letter-bank { gap: 8px; }
+  .crossword-panel .letter-bank button,
+  .crossword-panel .crossword-check button {
+    min-height: 52px;
+    font-size: 1.22rem;
+  }
+}

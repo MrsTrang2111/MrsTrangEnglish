@@ -812,6 +812,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 }
 </style>
   <link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="../../study.css">
 </head>
 <body>
 
@@ -842,6 +843,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
   <p>My school has a playground. We can play <input type="text" class="answer gap wide" aria-label="Sports you can play" aria-describedby="feedback-4" autocomplete="off" spellcheck="false" maxlength="100"><small class="feedback" id="feedback-4" hidden></small> there.</p>
   <p>I love my school!</p>
 </article></div>
+    <details class="writing-checklist">
+      <summary>Check your own writing</summary>
+      <p>Tick what you’ve checked.</p>
+      <label><input type="checkbox"> <span>I described my school.</span></label>
+      <label><input type="checkbox"> <span>I used There are for more than one and There is for one.</span></label>
+      <label><input type="checkbox"> <span>I wrote what we can play in the playground.</span></label>
+    </details>
     <div class="actions">
       <button class="primary" type="submit">Check my writing</button>
       <button class="secondary" id="reset" type="reset">Start again</button>
@@ -1187,5 +1195,6 @@ if (track) {
 }
 
 </script>
+<script src="../../study.js"></script>
 </body>
 </html>
